@@ -78,11 +78,16 @@ function setupSolverInterface(encodedString) {
         const decodedData = JSON.parse(atob(encodedString));
         const correctPassword = decodedData.password.toUpperCase();
         const hint = decodedData.hint;
+        
+        wordLengthDisplay.textContent = correctPassword.length;
+
 
         // Geração das Letras Embaralhadas
         const passwordLetters = correctPassword.split('');
+        
         const totalLetters = 20;
         const extraLettersCount = totalLetters - passwordLetters.length;
+        
         const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
         
         let allLetters = [...passwordLetters];
@@ -93,18 +98,29 @@ function setupSolverInterface(encodedString) {
         allLetters = allLetters.sort(() => Math.random() - 0.5);
 
         // Renderização do Jogo
-        allLetters.forEach(letter => {
+        allLetters.forEach((letter, index) => {
             const letterDiv = document.createElement('div');
             letterDiv.classList.add('letter');
             letterDiv.textContent = letter;
             
             letterDiv.addEventListener('click', () => {
-                if (letterDiv.classList.contains('selected')) {
-                    return;
-                }
                 
-                letterDiv.classList.add('selected');
-                currentGuess += letter;
+                if (letterDiv.classList.contains('selected')) {
+                    // Lógica para deselecionar a letra
+                    letterDiv.classList.remove('selected');
+                    // Remove a letra da palavra formada e do display
+                    const letterToRemove = letterDiv.textContent;
+                    const lastIndex = currentGuess.lastIndexOf(letterToRemove);
+                    
+                    if (lastIndex !== -1) {
+                         currentGuess = currentGuess.substring(0, lastIndex) + currentGuess.substring(lastIndex + 1);
+                    }
+                } else {
+                    // Lógica para selecionar a letra
+                    letterDiv.classList.add('selected');
+                    currentGuess += letter;
+                }
+
                 currentWordDisplay.textContent = currentGuess;
                 
                 // Verificação da Palavra
@@ -130,7 +146,7 @@ function setupSolverInterface(encodedString) {
                             
                             downloadArea.classList.remove('escondido');
                             alert('Parabéns! Você resolveu o enigma!');
-                        }, 500); // 500 milissegundos de atraso
+                        }, 500);
 
                     } else {
                         incorrectAttempts++;
