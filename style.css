@@ -1,0 +1,149 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #333;
+}
+
+.container {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 90%;
+    max-width: 550px;
+    border: 1px solid #e0e0e0;
+}
+
+h1 {
+    color: #007bff;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+input[type="file"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+button {
+    background-color: #007bff;
+    color: white;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+#resultLink {
+    margin-top: 30px;
+    border-top: 1px dashed #ccc;
+    padding-top: 20px;
+}
+
+#outputLink {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    resize: none;
+    background-color: #f9f9f9;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+#downloadArea {
+    margin-top: 30px;
+}
+
+#downloadLink {
+    display: inline-block;
+    padding: 14px 24px;
+    background-color: #28a745;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background-color 0.3s ease;
+}
+
+#downloadLink:hover {
+    background-color: #218838;
+}
+
+.escondido {
+    display: none;
+}
+
+/* ... (Seu CSS anterior permanece o mesmo) ... */
+
+/* Estilos para a área do jogo */
+#game-area {
+    margin-top: 20px;
+}
+
+#letters-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* Cria 5 colunas para as letras */
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-items: center;
+}
+
+.letter {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none; /* Impede que o texto seja selecionado */
+    transition: transform 0.1s;
+}
+
+.letter:hover {
+    background-color: #e0e0e0;
+    transform: scale(1.05);
+}
+
+.letter.selected {
+    background-color: #007bff;
+    color: white;
+    transform: scale(1.1);
+}
+
+#current-word {
+    font-size: 1.5em;
+    color: #007bff;
+    font-weight: bold;
+    text-transform: uppercase;
+}

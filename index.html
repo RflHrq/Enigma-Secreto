@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enigma Criativo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="criacao" class="container">
+        <h1>Crie seu Enigma Secreto</h1>
+        <p>Escolha um arquivo, uma palavra-chave e uma dica para criar um link mágico.</p>
+        
+        <div class="input-group">
+            <label for="fileUpload">Selecione o arquivo:</label>
+            <input type="file" id="fileUpload">
+        </div>
+        
+        <div class="input-group">
+            <label for="enigmaPassword">Defina a palavra-chave (máx. 15 letras):</label>
+            <input type="text" id="enigmaPassword" placeholder="Ex: AMOR" maxlength="15">
+        </div>
+        
+        <div class="input-group">
+            <label for="enigmaHint">Dica para o enigma:</label>
+            <textarea id="enigmaHint" placeholder="Ex: 'É algo que sentimos um pelo outro'" rows="2"></textarea>
+        </div>
+        
+        <button id="generateLinkBtn">Gerar Link do Enigma</button>
+        
+        <div id="resultLink" class="escondido">
+            <h3>Seu Link Mágico:</h3>
+            <p>Copie e envie para a pessoa:</p>
+            <textarea id="outputLink" rows="3" readonly></textarea>
+            <button onclick="copiarLink()">Copiar</button>
+        </div>
+    </div>
+
+    <div id="solucao" class="container escondido">
+        <h1>Um Enigma para Você!</h1>
+        <p>Decifre a charada para acessar a surpresa.</p>
+        
+        <p id="hint-display" class="escondido"></p>
+        
+        <div id="game-area">
+            <p>Clique nas letras para formar a palavra mágica:</p>
+            <div id="letters-grid">
+                </div>
+            <p>Palavra formada: <span id="current-word"></span></p>
+        </div>
+
+        <div id="downloadArea" class="escondido">
+            <h2>Parabéns!</h2>
+            <p>Você resolveu o enigma. Clique para baixar a surpresa!</p>
+            <a id="downloadLink" download>Baixar Arquivo</a>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
