@@ -63,6 +63,7 @@ function copiarLink() {
 }
 
 // A função que lida com a solução do enigma (o jogo)
+// A função que lida com a solução do enigma (o jogo)
 function setupSolverInterface(encodedString) {
     const hintDisplay = document.getElementById('hint-display');
     const gameArea = document.getElementById('game-area');
@@ -70,6 +71,11 @@ function setupSolverInterface(encodedString) {
     const currentWordDisplay = document.getElementById('current-word');
     const downloadArea = document.getElementById('downloadArea');
     const downloadLink = document.getElementById('downloadLink');
+    const errorMessageDisplay = document.getElementById('error-message');
+    const errorCountDisplay = document.getElementById('error-count-display');
+    const tituloEnigma = document.querySelector('#solucao h1');
+    const subtituloEnigma = document.querySelector('#solucao p');
+
 
     let currentGuess = '';
     let incorrectAttempts = 0;
@@ -80,7 +86,6 @@ function setupSolverInterface(encodedString) {
         const hint = decodedData.hint;
         
         wordLengthDisplay.textContent = correctPassword.length;
-
 
         // Geração das Letras Embaralhadas
         const passwordLetters = correctPassword.split('');
@@ -128,6 +133,13 @@ function setupSolverInterface(encodedString) {
                     if (currentGuess === correctPassword) {
                         
                         setTimeout(() => {
+                            // Oculta os elementos do jogo
+                            tituloEnigma.classList.add('escondido');
+                            subtituloEnigma.classList.add('escondido');
+                            hintDisplay.classList.add('escondido');
+                            errorMessageDisplay.classList.add('escondido');
+                            errorCountDisplay.classList.add('escondido');
+                            wordLengthDisplay.parentElement.classList.add('escondido');
                             gameArea.classList.add('escondido');
                         
                             const dataUrl = decodedData.file;
@@ -150,6 +162,9 @@ function setupSolverInterface(encodedString) {
 
                     } else {
                         incorrectAttempts++;
+                        errorMessageDisplay.classList.remove('escondido');
+                        errorCountDisplay.classList.remove('escondido'); 
+                        errorCountDisplay.querySelector('span').textContent = incorrectAttempts;
                         
                         if (incorrectAttempts >= 3 && hint) {
                             hintDisplay.textContent = `Dica: ${hint}`;

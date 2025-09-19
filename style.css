@@ -99,8 +99,6 @@ button:hover {
     display: none;
 }
 
-/* ... (Seu CSS anterior permanece o mesmo) ... */
-
 /* Estilos para a área do jogo */
 #game-area {
     margin-top: 20px;
@@ -146,4 +144,22 @@ button:hover {
     color: #007bff;
     font-weight: bold;
     text-transform: uppercase;
+}
+
+#error-message {
+    color: red;
+    font-weight: bold;
+}
+
+#hint-display {
+    margin-top: 10px;
+    font-size: large;
+    font-weight: bold;
+    color: #007bff;
+}
+
+#downloadArea h2 {
+    font-size: 30px;
+    font-weight: bold;
+    color: #007bff;
 }
